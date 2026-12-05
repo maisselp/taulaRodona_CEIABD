@@ -4,9 +4,10 @@ Guia de treball per a agents d'IA que col·laboren en este projecte de presentac
 
 ## Context del projecte
 
-- **Propòsit:** Presentació interactiva en un únic fitxer HTML (`AI-Secrett_-_Maisse.html`) per a moderar la taula rodona *"De la Teoria al Repte Real: La IA com a Aposta de Centre"* (Jornada CESIABD, 40 minuts, Formació Professional pública valenciana).
+- **Propòsit:** Presentació interactiva en un únic fitxer HTML (`AI-Secrett_-_Maisse.html`) per a moderar la taula rodona *"Projectes integradors en el CES de IA i Big Data"* dins de la jornada *"Bones pràctiques per al professorat del CES d’Intel·ligència Artificial i Big Data"* (16/12/2026, 12:20–13:00, SEU Universitària La Nucia, Formació Professional pública valenciana).
+- **Moderació i ponents:** M. José Lozano (CEFIRE d'IA i Pensament Computacional), Luis García Bonifaz (CIPFP Mislata), Josemi Blázquez Soriano (IES Serra Perenxisa) i David Martínez Peña (IES Eduardo Primo Marqués).
 - **Idioma:** Valencià / Català (`lang="ca"`). Mantindre la coherència lingüística i el registre institucional/educatiu en tots els textos visibles i etiquetes `aria-label`.
-- **Estat actual:** Es vol millorar la presentació existent incorporant els logos oficials de la carpeta `logos/` i ajustant continguts, blocs, participants o detalls visuals segons les necessitats de la moderació.
+- **Estat actual:** Integrats els logos oficials de la Generalitat Valenciana / Conselleria (`logos/generalitat-oficial.svg` i `logos/logo-conselleria.png`), el títol oficial, la data/franja horària i els noms complets dels ponents. Pendent ajustar blocs, preguntes o afegir la resta de logos oficials (CEFIRE, La Nucía, Seu Universitària) si l'usuari ho necessita.
 
 ## Estructura del repositori
 

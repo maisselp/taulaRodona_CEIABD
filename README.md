@@ -1,6 +1,13 @@
-# Presentació Taula Rodona FP — Jornada CESIABD
+# Presentació Taula Rodona FP — Jornada CES d'IA i Big Data
 
-Presentació web interactiva per a la moderació de la taula rodona **"De la Teoria al Repte Real: La IA com a Aposta de Centre"** (Formació Professional pública valenciana · 40 minuts).
+Presentació web interactiva per a la moderació de la taula rodona **"Projectes integradors en el CES de IA i Big Data"**, dins de la jornada *"Bones pràctiques per al professorat del CES d’Intel·ligència Artificial i Big Data"* (**16/12/2026 · 12:20–13:00 · SEU Universitària La Nucia**).
+
+## Participants
+
+- **Moderació:** M. José Lozano (CEFIRE d'IA i Pensament Computacional)
+- **CIPFP Mislata:** Luis García Bonifaz
+- **IES Serra Perenxisa (Torrent):** Josemi Blázquez Soriano
+- **IES Eduardo Primo Marqués (Carlet):** David Martínez Peña
 
 ## Contingut de la carpeta
 
@@ -30,6 +37,7 @@ Presentació web interactiva per a la moderació de la taula rodona **"De la Teo
 
 ## Properes millores previstes
 
-- [ ] Substituir els logos provisionals de la portada i del tancament pels **logos oficials** de `logos/` (i qualsevol altre logotip institucional pendent d'afegir).
-- [ ] Ajustar textos, noms de centres/participants, blocs o temps segons el guió definitiu de la moderació.
+- [x] Integrar els logos oficials de la Generalitat Valenciana / Conselleria (`logos/generalitat-oficial.svg` i `logos/logo-conselleria.png`) i les dades oficials del programa (`16/12/2026`, `12:20–13:00`, títol i ponents).
+- [ ] Afegir els logos oficials pendents si escau (CEFIRE, La Nucía Ciudad del Deporte, Seu Universitària de la Marina Baixa).
+- [ ] Ajustar blocs, preguntes o temps segons el guió definitiu de la moderació.
 - [ ] Revisar la visualització final en format projector (16:9).
