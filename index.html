@@ -811,6 +811,7 @@
 
     .pulse-fill-auto {
       height: 100%;
+      margin-left: auto;
       background: var(--primary);
       transition: width var(--dur-short) var(--ease-out);
     }
@@ -1547,7 +1548,7 @@
 
         <div class="pulse-meter reveal-item">
           <div class="pulse-controls">
-            <span class="moderation-label">Pols ràpid de sala (mà alçada)</span>
+            <span class="moderation-label" id="pulse-total-label">Pols ràpid de sala (mà alçada) · 0 / 60</span>
             <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
               <button type="button" class="interactive-btn is-mint-active" onclick="votePulse('copilot')">
                 <span>+ Copilot</span>
@@ -1563,8 +1564,8 @@
             </div>
           </div>
           <div class="pulse-track" aria-hidden="true">
-            <div class="pulse-fill-copilot" id="pulse-bar-copilot" style="width:50%;"></div>
-            <div class="pulse-fill-auto" id="pulse-bar-auto" style="width:50%;"></div>
+            <div class="pulse-fill-copilot" id="pulse-bar-copilot" style="width:0%;"></div>
+            <div class="pulse-fill-auto" id="pulse-bar-auto" style="width:0%;"></div>
           </div>
         </div>
 
@@ -1973,18 +1974,23 @@
       persistModerationState();
     }
 
+    const PULSE_CAPACITY = 60;
+
     function updatePulseUI() {
       const cEl = document.getElementById('count-copilot');
       const aEl = document.getElementById('count-auto');
       const barC = document.getElementById('pulse-bar-copilot');
       const barA = document.getElementById('pulse-bar-auto');
+      const totalLabel = document.getElementById('pulse-total-label');
       if (cEl) cEl.textContent = String(pulseCopilot);
       if (aEl) aEl.textContent = String(pulseAuto);
       const total = pulseCopilot + pulseAuto;
-      const pctC = total === 0 ? 50 : Math.round((pulseCopilot / total) * 100);
-      const pctA = total === 0 ? 50 : 100 - pctC;
-      if (barC) barC.style.width = `${pctC}%`;
-      if (barA) barA.style.width = `${pctA}%`;
+      const scale = Math.max(PULSE_CAPACITY, total);
+      const pctC = (pulseCopilot / scale) * 100;
+      const pctA = (pulseAuto / scale) * 100;
+      if (barC) barC.style.width = `${pctC.toFixed(2)}%`;
+      if (barA) barA.style.width = `${pctA.toFixed(2)}%`;
+      if (totalLabel) totalLabel.textContent = `Pols ràpid de sala (mà alçada) · ${total} / ${scale}`;
     }
 
     function votePulse(side) {
