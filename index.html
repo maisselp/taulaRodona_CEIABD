@@ -815,6 +815,87 @@
       transition: width var(--dur-short) var(--ease-out);
     }
 
+    /* Slide 5: compact spacing + 3 speaker turn boxes */
+    section[data-slide="4"] .slide-title-caps {
+      margin-bottom: var(--space-md);
+    }
+
+    section[data-slide="4"] .split-2 {
+      gap: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    section[data-slide="4"] .pole-card {
+      padding: var(--space-lg);
+    }
+
+    section[data-slide="4"] .pole-title {
+      font-size: clamp(1.15rem, 1.65vw, 1.45rem);
+      margin-bottom: var(--space-sm);
+    }
+
+    section[data-slide="4"] .pole-list {
+      gap: 0.35rem;
+    }
+
+    section[data-slide="4"] .pole-list li {
+      font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+      line-height: 1.38;
+    }
+
+    section[data-slide="4"] .pulse-meter {
+      padding: 0.75rem var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .debat-speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .debat-speaker-card {
+      background: var(--background);
+      border: var(--rule);
+      border-left: 5px solid var(--cefire-sky);
+      border-radius: var(--rounded);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .debat-speaker-card.is-navy {
+      border-left-color: var(--primary);
+    }
+
+    .debat-speaker-card.is-mint {
+      border-left-color: var(--tertiary);
+    }
+
+    .debat-speaker-card .interactive-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: 0.7rem 0.95rem;
+      justify-content: flex-start;
+      text-align: left;
+      font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+      line-height: 1.35;
+      gap: 0.7rem;
+    }
+
+    .debat-speaker-card .interactive-btn small {
+      display: inline-block;
+      margin-top: 0.1rem;
+      font-size: 0.9em;
+      font-weight: 500;
+    }
+
+    .debat-speaker-card .interactive-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
     /* Slide 6: Ronda del Consell d'Or */
     .sprint-panel {
       display: grid;
@@ -1088,6 +1169,7 @@
       .cover-grid,
       .grid-3,
       .prompt-row,
+      .debat-speakers-grid,
       .split-2,
       .sprint-panel,
       .closing-grid {
@@ -1483,6 +1565,32 @@
           <div class="pulse-track" aria-hidden="true">
             <div class="pulse-fill-copilot" id="pulse-bar-copilot" style="width:50%;"></div>
             <div class="pulse-fill-auto" id="pulse-bar-auto" style="width:50%;"></div>
+          </div>
+        </div>
+
+        <div class="debat-speakers-grid">
+          <div class="debat-speaker-card is-navy reveal-item">
+            <span class="moderation-label">Respon la taula · Torn 1</span>
+            <button type="button" class="interactive-btn" id="b3-carlet" onclick="toggleFloorCenter('b3-carlet')">
+              <i data-lucide="mic" style="width:20px;height:20px;flex-shrink:0;"></i>
+              <span><strong>David Martínez Peña</strong><br><small style="opacity:0.8;">IES Eduardo Primo Marqués (Carlet)</small></span>
+            </button>
+          </div>
+
+          <div class="debat-speaker-card is-mint reveal-item">
+            <span class="moderation-label">Respon la taula · Torn 2</span>
+            <button type="button" class="interactive-btn" id="b3-torrent" onclick="toggleFloorCenter('b3-torrent')">
+              <i data-lucide="mic" style="width:20px;height:20px;flex-shrink:0;"></i>
+              <span><strong>Jose Miguel Blázquez Soriano</strong><br><small style="opacity:0.8;">IES Serra Perenxisa (Torrent)</small></span>
+            </button>
+          </div>
+
+          <div class="debat-speaker-card reveal-item">
+            <span class="moderation-label">Respon la taula · Torn 3</span>
+            <button type="button" class="interactive-btn" id="b3-mislata" onclick="toggleFloorCenter('b3-mislata')">
+              <i data-lucide="mic" style="width:20px;height:20px;flex-shrink:0;"></i>
+              <span><strong>Luis García Bonifaz</strong><br><small style="opacity:0.8;">CIPFP Mislata</small></span>
+            </button>
           </div>
         </div>
 
