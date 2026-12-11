@@ -6,7 +6,7 @@ Presentació web interactiva per a la moderació de la taula rodona **"Projectes
 
 - **Moderació:** M. José Lozano (CEFIRE d'IA i Pensament Computacional)
 - **CIPFP Mislata:** Luis García Bonifaz
-- **IES Serra Perenxisa (Torrent):** Josemi Blázquez Soriano
+- **IES Serra Perenxisa (Torrent):** Jose Miguel Blázquez Soriano
 - **IES Eduardo Primo Marqués (Carlet):** David Martínez Peña
 
 ## Contingut de la carpeta

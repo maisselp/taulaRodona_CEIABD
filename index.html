@@ -348,6 +348,11 @@
       max-width: 56ch;
     }
 
+    .slide-lead--single {
+      max-width: none;
+      white-space: nowrap;
+    }
+
     /* Slide 1: Cover layout */
     .cover-grid {
       display: grid;
@@ -457,9 +462,8 @@
     }
 
     .speaker-photo-slot {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      max-height: 145px;
+      width: clamp(115px, 10vw, 145px);
+      aspect-ratio: 3 / 4;
       border-radius: var(--rounded);
       background: var(--surface-container);
       border: 1px dashed var(--outline);
@@ -467,7 +471,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: var(--space-sm);
+      margin: 0 0 var(--space-md) 0;
       color: var(--on-surface-variant);
     }
 
@@ -529,6 +533,10 @@
       color: var(--primary);
       margin: 0 0 var(--space-md) 0;
       line-height: 1.2;
+    }
+
+    .centre-card .speaker-photo-slot + .centre-eyebrow + .centre-name {
+      min-height: 2.5em;
     }
 
     .speaker-name {
@@ -1061,6 +1069,7 @@
         grid-template-columns: 1fr;
       }
       .cover-visual { display: none; }
+      .slide-lead--single { white-space: normal; }
       .slide {
         justify-content: flex-start;
         padding: 4.5rem var(--space-lg) 5rem;
@@ -1198,7 +1207,7 @@
           <span class="block-kicker">Obertura · Tres centres públics</span>
         </div>
         <h2 class="slide-title-caps">Els Protagonistes del Repte</h2>
-        <p class="slide-lead">Seran els qui ens explicaran com posen en pràctica estos reptes als seus centres.</p>
+        <p class="slide-lead slide-lead--single">Seran els qui ens explicaran com posen en pràctica estos reptes als seus centres.</p>
 
         <div class="grid-3">
           <article class="centre-card reveal-item">
@@ -1218,11 +1227,11 @@
 
           <article class="centre-card centre-card--mint reveal-item">
             <div>
-              <div class="speaker-photo-slot" aria-label="Espai per a fotografia de Josemi Blázquez Soriano">
+              <div class="speaker-photo-slot" aria-label="Espai per a fotografia de Jose Miguel Blázquez Soriano">
                 <i data-lucide="user" style="width:36px;height:36px;opacity:0.45;"></i>
               </div>
               <div class="centre-eyebrow">Equip docent · Torrent</div>
-              <h3 class="centre-name">Josemi Blázquez Soriano</h3>
+              <h3 class="centre-name">Jose Miguel Blázquez Soriano</h3>
               <p class="speaker-role">Coordinador del Curs d'Especialització en IA i Big Data.</p>
             </div>
             <div class="centre-footer-tag">
@@ -1294,7 +1303,7 @@
               <span class="moderation-label">Respon · Torn 2</span>
               <button type="button" class="interactive-btn" id="b1-torrent" onclick="toggleFloorCenter('b1-torrent')">
                 <i data-lucide="mic" style="width:16px;height:16px;flex-shrink:0;"></i>
-                <span><strong>Josemi Blázquez Soriano</strong><br><small style="opacity:0.8;">IES Serra Perenxisa (Torrent)</small></span>
+                <span><strong>Jose Miguel Blázquez Soriano</strong><br><small style="opacity:0.8;">IES Serra Perenxisa (Torrent)</small></span>
               </button>
             </div>
           </div>
@@ -1362,7 +1371,7 @@
               <span class="moderation-label">Respon · Eix B</span>
               <button type="button" class="interactive-btn" id="b2-600h" onclick="toggleFloorCenter('b2-600h')">
                 <i data-lucide="calendar-clock" style="width:16px;height:16px;flex-shrink:0;"></i>
-                <span><strong>Josemi Blázquez Soriano</strong><br><small style="opacity:0.8;">IES Serra Perenxisa (Torrent)</small></span>
+                <span><strong>Jose Miguel Blázquez Soriano</strong><br><small style="opacity:0.8;">IES Serra Perenxisa (Torrent)</small></span>
               </button>
             </div>
           </div>
@@ -1485,7 +1494,7 @@
 
             <button type="button" class="queue-item reveal-item" id="sprint-btn-1" onclick="selectSprintSpeaker(1)">
               <div>
-                <div class="queue-centre">02 · Josemi Blázquez Soriano</div>
+                <div class="queue-centre">02 · Jose Miguel Blázquez Soriano</div>
                 <div class="queue-speaker">IES Serra Perenxisa (Torrent)</div>
               </div>
               <span class="queue-time">01:00</span>
@@ -1552,7 +1561,7 @@
 
           <article class="centre-card centre-card--mint reveal-item">
             <div>
-              <div class="centre-eyebrow">Torrent · Josemi Blázquez Soriano</div>
+              <div class="centre-eyebrow">Torrent · Jose Miguel Blázquez Soriano</div>
               <h3 class="centre-name">IES Serra Perenxisa</h3>
             </div>
             <div class="qr-slot" aria-label="Espai per al codi QR de l'IES Serra Perenxisa">
