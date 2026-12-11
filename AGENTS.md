@@ -20,15 +20,14 @@ Guia de treball per a agents d'IA que col·laboren en este projecte de presentac
 ## Arquitectura de `AI-Secrett_-_Maisse.html`
 
 - **Estil i tokens CSS:** Tema clar (*Carbon light*) adaptat a la identitat visual de la **Generalitat Valenciana** i el **CEFIRE d'IA i Pensament Computacional** (`:root` amb variables `--primary: #0b2d5b`, `--secondary: #1e6fb8`, `--tertiary: #22b8a0`, `--cefire-mint`, `--cefire-sky`, `--gva-gold`, `--gva-crimson`). Tipografies: `Outfit`, `IBM Plex Sans` i `IBM Plex Mono` (Google Fonts) + icones `lucide@1.43.0`.
-- **Navegació horitzontal:** 8 diapositives (`TOTAL_SLIDES = 8`, `section.slide[data-slide="0..7"]`) dins de `.slides-viewport`, controlades per teclat, botons inferiors (`.hud-bottom`) i `scroll`.
+- **Navegació horitzontal:** 7 diapositives (`TOTAL_SLIDES = 7`, `section.slide[data-slide="0..6"]`) dins de `.slides-viewport`, controlades per teclat, botons inferiors (`.hud-bottom`) i `scroll`.
   - `0` — Portada institucional (`.cover-logos-top`, títol, moderació).
   - `1` — Presentació dels centres protagonistes.
   - `2` — Bloc 1: Metodologia i Aterratge.
   - `3` — Bloc 2: La Cara B de la IA a l'Aula.
-  - `4` — Bloc 3: Debat Flash (inclou temporitzador de torn/sprint i comptador de pols).
-  - `5` — Bloc 4: La Ronda del Consell d'Or.
-  - `6` — Recursos i codis QR dels centres participants.
-  - `7` — Tancament i torn obert de preguntes (`.closing-footer` amb logos institucionals i llicència `CC BY-NC-SA 4.0`).
+  - `4` — Bloc 3: Debat Flash (comptador de pols i 3 torns de resposta).
+  - `5` — Bloc 4: La Ronda del Consell d'Or (temporitzador de torn/sprint).
+  - `6` — Tancament, codis QR dels centres, agraïment i torn obert de preguntes (`.closing-footer` amb logos institucionals i llicència `CC BY-NC-SA 4.0`).
 - **HUD i interactivitat JS:**
   - Temporitzador global de 40 minuts (`.hud-top`, `toggleGlobalTimer()`, `resetGlobalTimer()`).
   - Temporitzador de *sprint* (`selectSprintSpeaker()`, `toggleSprintTimer()`, `resetSprintTimer()`).
