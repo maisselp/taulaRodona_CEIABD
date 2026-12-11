@@ -479,6 +479,37 @@
       display: block;
     }
 
+    .qr-slot {
+      width: 164px;
+      height: 164px;
+      margin: 0 auto;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      overflow: hidden;
+    }
+
+    .qr-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+    }
+
     .centre-eyebrow {
       font-family: var(--font-label);
       font-size: var(--label-size);
@@ -1497,8 +1528,67 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: TANCAMENT + TORN OBERT DE PREGUNTES + CC BY-NC-SA -->
-    <section class="slide" data-slide="6" aria-label="Tancament i torn obert de preguntes">
+    <!-- SLIDE 7: CODIS QR I ENLLAÇOS DELS CENTRES -->
+    <section class="slide" data-slide="6" aria-label="Codis QR i enllaços dels centres participants">
+      <div class="slide-inner">
+        <div class="kicker-row">
+          <span class="block-kicker">Recursos i Enllaços</span>
+        </div>
+        <h2 class="slide-title-caps">Escaneja els Projectes i Recursos</h2>
+        <p class="slide-lead">Accedeix als repositoris, presentacions o materials compartits per cada equip participant.</p>
+
+        <div class="grid-3">
+          <article class="centre-card reveal-item">
+            <div>
+              <div class="centre-eyebrow">Carlet · David Martínez Peña</div>
+              <h3 class="centre-name">IES Eduardo Primo Marqués</h3>
+            </div>
+            <div class="qr-slot" aria-label="Espai per al codi QR de l'IES Eduardo Primo Marqués">
+              <i data-lucide="qr-code" style="width:44px;height:44px;opacity:0.45;"></i>
+              <span style="font-family:var(--font-label);font-size:0.72rem;opacity:0.7;">QR pendent</span>
+            </div>
+            <p class="qr-hint">Enllaç pendent del centre</p>
+          </article>
+
+          <article class="centre-card centre-card--mint reveal-item">
+            <div>
+              <div class="centre-eyebrow">Torrent · Josemi Blázquez Soriano</div>
+              <h3 class="centre-name">IES Serra Perenxisa</h3>
+            </div>
+            <div class="qr-slot" aria-label="Espai per al codi QR de l'IES Serra Perenxisa">
+              <i data-lucide="qr-code" style="width:44px;height:44px;opacity:0.45;"></i>
+              <span style="font-family:var(--font-label);font-size:0.72rem;opacity:0.7;">QR pendent</span>
+            </div>
+            <p class="qr-hint">Enllaç pendent del centre</p>
+          </article>
+
+          <article class="centre-card centre-card--sky reveal-item">
+            <div>
+              <div class="centre-eyebrow">Mislata · Luis García Bonifaz</div>
+              <h3 class="centre-name">CIFP Mislata</h3>
+            </div>
+            <div class="qr-slot" aria-label="Espai per al codi QR del CIFP Mislata">
+              <i data-lucide="qr-code" style="width:44px;height:44px;opacity:0.45;"></i>
+              <span style="font-family:var(--font-label);font-size:0.72rem;opacity:0.7;">QR pendent</span>
+            </div>
+            <p class="qr-hint">Enllaç pendent del centre</p>
+          </article>
+        </div>
+
+        <footer class="slide-logos-footer">
+          <div class="institutional-strip">
+            <img src="logos/generalitat-oficial.svg" alt="Generalitat Valenciana" style="height:28px;width:auto;object-fit:contain;">
+            <img src="logos/CEFIRE%20IA%20color.png" alt="CEFIRE d'Intel·ligència Artificial i Pensament Computacional" style="height:26px;width:auto;object-fit:contain;">
+            <img src="logos/header-logo-ajuntamentLaNucia.png" alt="Ajuntament de La Nucía" style="height:24px;width:auto;object-fit:contain;">
+            <img src="logos/Logo_Seu-Universitaria_La-Nucia_UA.png" alt="Seu Universitària de La Nucia — Universitat d'Alacant" style="height:30px;width:auto;object-fit:contain;">
+          </div>
+          <span class="cc-label">CC BY-NC-SA 4.0</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TANCAMENT + TORN OBERT DE PREGUNTES + CC BY-NC-SA -->
+    <section class="slide" data-slide="7" aria-label="Tancament i torn obert de preguntes">
       <div class="slide-inner">
         <div class="kicker-row">
           <span class="block-kicker">Tancament</span>
@@ -1589,7 +1679,10 @@
         <span>06</span><span class="nav-dot-text">Consell d'Or</span>
       </button>
       <button type="button" class="nav-dot" data-target="6" onclick="goToSlide(6)">
-        <span>07</span><span class="nav-dot-text">Tancament</span>
+        <span>07</span><span class="nav-dot-text">Enllaços QR</span>
+      </button>
+      <button type="button" class="nav-dot" data-target="7" onclick="goToSlide(7)">
+        <span>08</span><span class="nav-dot-text">Tancament</span>
       </button>
     </div>
 
@@ -1597,7 +1690,7 @@
       <button type="button" class="nav-arrow" id="btn-prev" onclick="stepSlide(-1)" aria-label="Diapositiva anterior">
         <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
       </button>
-      <span class="slide-counter" id="slide-counter">01 / 07</span>
+      <span class="slide-counter" id="slide-counter">01 / 08</span>
       <button type="button" class="nav-arrow" id="btn-next" onclick="stepSlide(1)" aria-label="Diapositiva següent">
         <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
       </button>
@@ -1606,7 +1699,7 @@
 
   <api-shim></api-shim>
   <script>
-    const TOTAL_SLIDES = 7;
+    const TOTAL_SLIDES = 8;
     let currentSlide = 0;
 
     // Global 40-minute timer (2400 seconds)
