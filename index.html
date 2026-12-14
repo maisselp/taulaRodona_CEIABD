@@ -1576,9 +1576,15 @@
               <h3 class="centre-name">David Martínez Peña</h3>
               <p class="speaker-role">Cap de Departament d'Informàtica i docent de <em>Models d'IA</em>.</p>
             </div>
-            <div class="centre-footer-tag">
-              <i data-lucide="cpu" style="width:16px;height:16px;color:var(--secondary);"></i>
-              <span>IES Eduardo Primo Marqués</span>
+            <div class="centre-footer-tag" style="justify-content:space-between;width:100%;">
+              <span style="display:inline-flex;align-items:center;gap:var(--space-sm);">
+                <i data-lucide="cpu" style="width:16px;height:16px;color:var(--secondary);"></i>
+                <span>IES Eduardo Primo Marqués</span>
+              </span>
+              <button type="button" class="carousel-trigger-btn" onclick="openCarouselModal()" aria-label="Obrir vídeo-carrusel de projectes de David Martínez Peña">
+                <i data-lucide="play-circle" style="width:15px;height:15px;"></i>
+                <span>Projectes</span>
+              </button>
             </div>
           </article>
 
@@ -1606,15 +1612,9 @@
               <h3 class="centre-name">Luis García Bonifaz</h3>
               <p class="speaker-role">Coordinador i tutor (4 promocions); docent de <em>Sistemes de Big Data</em>.</p>
             </div>
-            <div class="centre-footer-tag" style="justify-content:space-between;width:100%;">
-              <span style="display:inline-flex;align-items:center;gap:var(--space-sm);">
-                <i data-lucide="database" style="width:16px;height:16px;color:var(--cefire-sky);"></i>
-                <span>CIPFP Mislata</span>
-              </span>
-              <button type="button" class="carousel-trigger-btn" onclick="openCarouselModal()" aria-label="Obrir vídeo-carrusel de projectes de Luis García Bonifaz">
-                <i data-lucide="play-circle" style="width:15px;height:15px;"></i>
-                <span>Projectes</span>
-              </button>
+            <div class="centre-footer-tag">
+              <i data-lucide="database" style="width:16px;height:16px;color:var(--cefire-sky);"></i>
+              <span>CIPFP Mislata</span>
             </div>
           </article>
         </div>
@@ -2071,12 +2071,12 @@
     </div>
   </nav>
 
-  <!-- Modal Vídeo-Carrusel de Projectes (CIPFP Mislata) -->
-  <div class="carousel-modal" id="carousel-modal" role="dialog" aria-modal="true" aria-label="Projectes en acció — CIPFP Mislata" onclick="if (event.target === this) closeCarouselModal()">
+  <!-- Modal Vídeo-Carrusel de Projectes (David Martínez Peña · Carlet) -->
+  <div class="carousel-modal" id="carousel-modal" role="dialog" aria-modal="true" aria-label="Projectes en acció — IES Eduardo Primo Marqués" onclick="if (event.target === this) closeCarouselModal()">
     <div class="carousel-modal-dialog">
       <div class="carousel-modal-header">
         <div>
-          <div class="centre-eyebrow" style="margin-bottom:0.15rem;">Luis García Bonifaz · CIPFP Mislata</div>
+          <div class="centre-eyebrow" style="margin-bottom:0.15rem;">David Martínez Peña · IES Eduardo Primo Marqués (Carlet)</div>
           <h3 class="prompt-heading" style="margin:0;">Projectes en Acció</h3>
         </div>
         <button type="button" class="hud-btn" onclick="closeCarouselModal()" aria-label="Tancar vídeo-carrusel">

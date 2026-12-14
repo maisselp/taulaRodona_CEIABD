@@ -22,7 +22,7 @@ Guia de treball per a agents d'IA que col·laboren en este projecte de presentac
 - **Estil i tokens CSS:** Tema clar (*Carbon light*) adaptat a la identitat visual de la **Generalitat Valenciana** i el **CEFIRE d'IA i Pensament Computacional** (`:root` amb variables `--primary: #0b2d5b`, `--secondary: #1e6fb8`, `--tertiary: #22b8a0`, `--cefire-mint`, `--cefire-sky`, `--gva-gold`, `--gva-crimson`). Tipografies: `Outfit`, `IBM Plex Sans` i `IBM Plex Mono` (Google Fonts) + icones `lucide@1.43.0`.
 - **Navegació horitzontal:** 7 diapositives (`TOTAL_SLIDES = 7`, `section.slide[data-slide="0..6"]`) dins de `.slides-viewport`, controlades per teclat, botons inferiors (`.hud-bottom`) i `scroll`.
   - `0` — Portada institucional (`.cover-logos-top`, títol, moderació).
-  - `1` — Presentació dels centres protagonistes (inclou modal vídeo-carrusel per a CIPFP Mislata).
+  - `1` — Presentació dels centres protagonistes (inclou modal vídeo-carrusel per a IES Eduardo Primo Marqués).
   - `2` — Bloc 1: Metodologia i Aterratge.
   - `3` — Bloc 2: La Cara B de la IA a l'Aula.
   - `4` — Bloc 3: Debat Flash (comptador de pols i 3 torns de resposta).
