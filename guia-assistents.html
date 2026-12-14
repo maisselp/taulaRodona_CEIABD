@@ -356,7 +356,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 8mm;
+      margin: 6mm;
     }
 
     @media print {
@@ -369,8 +369,19 @@
         margin: 0;
         border: none;
         box-shadow: none;
-        padding: 0.25rem 0.5rem;
+        padding: 0.15rem 0.4rem;
         max-width: 100%;
+        zoom: 0.92;
+      }
+      .map-frame img {
+        max-height: 235px;
+        width: 100%;
+        object-fit: contain;
+        background: #ffffff;
+      }
+      .map-legend {
+        padding: 0.45rem 0.7rem;
+        font-size: 0.8rem;
       }
       .top-bar {
         padding-bottom: 0.65rem;
