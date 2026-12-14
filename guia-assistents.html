@@ -354,6 +354,11 @@
       }
     }
 
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
     @media print {
       body {
         background: #ffffff;
@@ -364,15 +369,78 @@
         margin: 0;
         border: none;
         box-shadow: none;
-        padding: 0.5rem;
+        padding: 0.25rem 0.5rem;
         max-width: 100%;
+      }
+      .top-bar {
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.75rem;
+      }
+      .logos-row img {
+        max-height: 34px !important;
+      }
+      .hero-head {
+        margin-bottom: 0.85rem;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
+      .subtitle {
+        font-size: 0.9rem;
+      }
+      .section-block {
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.85rem;
+        break-inside: avoid;
+      }
+      .section-title {
+        font-size: 1.1rem;
+        margin-bottom: 0.6rem;
+      }
+      .two-col {
+        gap: 1rem;
+      }
+      .step-card {
+        padding: 0.55rem 0.75rem;
+      }
+      .step-card h3 {
+        font-size: 0.9rem;
+      }
+      .step-card p {
+        font-size: 0.82rem;
+      }
+      .tip-box {
+        margin-top: 0.55rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.82rem;
+      }
+      .food-group {
+        padding: 0.65rem 0.85rem;
+      }
+      .food-list li {
+        font-size: 0.85rem;
+      }
+      .guide-footer {
+        padding-top: 0.6rem;
+        font-size: 0.78rem;
       }
       .print-btn {
         display: none;
       }
-      .section-block {
-        break-inside: avoid;
-      }
+    }
+
+    body.is-export {
+      background: #ffffff;
+    }
+
+    body.is-export .page-sheet {
+      margin: 0 auto;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    body.is-export .print-btn {
+      display: none;
     }
   </style>
 </head>
@@ -509,6 +577,9 @@
   </main>
 
   <script>
+    if (window.location.search.indexOf('export=1') !== -1) {
+      document.body.classList.add('is-export');
+    }
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
     }
