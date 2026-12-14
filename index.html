@@ -792,7 +792,7 @@
 
     .mislata-iframe-wrap {
       width: 100%;
-      height: clamp(360px, 68vh, 640px);
+      height: clamp(320px, 60vh, 560px);
       border: var(--rule);
       border-radius: var(--rounded);
       overflow: hidden;
@@ -2192,6 +2192,21 @@
       <div class="mislata-iframe-wrap">
         <iframe id="mislata-iframe" data-src="materials%20participants/Presentacion.html" title="Presentació de projectes del CIPFP Mislata"></iframe>
       </div>
+      <div class="carousel-controls">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <button type="button" class="interactive-btn is-active" id="mislata-play-btn" onclick="toggleMislataPlay()" style="min-height:38px;padding:0.4rem 0.85rem;">
+            <i data-lucide="pause" style="width:15px;height:15px;"></i>
+            <span id="mislata-play-text">Pausa</span>
+          </button>
+          <button type="button" class="hud-btn" onclick="sendMislataCommand('mislata-prev', true)" aria-label="Diapositiva anterior de Mislata">
+            <i data-lucide="chevron-left" style="width:15px;height:15px;"></i>
+          </button>
+          <button type="button" class="hud-btn" onclick="sendMislataCommand('mislata-next', true)" aria-label="Diapositiva següent de Mislata">
+            <i data-lucide="chevron-right" style="width:15px;height:15px;"></i>
+          </button>
+        </div>
+        <span class="moderation-label">Avanç automàtic · 4,5 s / diapositiva</span>
+      </div>
     </div>
   </div>
 
@@ -2453,9 +2468,47 @@
       stopCarouselAuto();
     }
 
+    let mislataPlaying = true;
+    let mislataTimer = null;
+
     function isMislataModalOpen() {
       const modal = document.getElementById('mislata-modal');
       return Boolean(modal && modal.classList.contains('is-open'));
+    }
+
+    function sendMislataCommand(type, restartAuto) {
+      const iframe = document.getElementById('mislata-iframe');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: type }, '*');
+      }
+      if (restartAuto && mislataPlaying) {
+        startMislataAuto();
+      }
+    }
+
+    function startMislataAuto() {
+      clearInterval(mislataTimer);
+      mislataTimer = setInterval(() => {
+        sendMislataCommand('mislata-next', false);
+      }, CAROUSEL_INTERVAL_MS);
+    }
+
+    function stopMislataAuto() {
+      clearInterval(mislataTimer);
+      mislataTimer = null;
+    }
+
+    function toggleMislataPlay() {
+      mislataPlaying = !mislataPlaying;
+      const btnText = document.getElementById('mislata-play-text');
+      const btn = document.getElementById('mislata-play-btn');
+      if (btnText) btnText.textContent = mislataPlaying ? 'Pausa' : 'Reprodueix';
+      if (btn) btn.classList.toggle('is-active', mislataPlaying);
+      if (mislataPlaying) {
+        startMislataAuto();
+      } else {
+        stopMislataAuto();
+      }
     }
 
     function openMislataModal() {
@@ -2463,13 +2516,22 @@
       const iframe = document.getElementById('mislata-iframe');
       if (iframe && !iframe.getAttribute('src') && iframe.dataset.src) {
         iframe.setAttribute('src', iframe.dataset.src);
+      } else {
+        sendMislataCommand('mislata-reset', false);
       }
       if (modal) modal.classList.add('is-open');
+      mislataPlaying = true;
+      const btnText = document.getElementById('mislata-play-text');
+      const btn = document.getElementById('mislata-play-btn');
+      if (btnText) btnText.textContent = 'Pausa';
+      if (btn) btn.classList.add('is-active');
+      startMislataAuto();
     }
 
     function closeMislataModal() {
       const modal = document.getElementById('mislata-modal');
       if (modal) modal.classList.remove('is-open');
+      stopMislataAuto();
     }
 
     function restartCarouselProgress() {
@@ -2642,6 +2704,14 @@
             e.preventDefault();
             e.stopPropagation();
             closeMislataModal();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            e.stopPropagation();
+            sendMislataCommand('mislata-next', true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            e.stopPropagation();
+            sendMislataCommand('mislata-prev', true);
           }
           return;
         }

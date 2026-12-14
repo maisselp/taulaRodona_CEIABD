@@ -270,5 +270,11 @@ document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.ch
 document.getElementById('stage').addEventListener('click',function(e){var r=this.getBoundingClientRect();go(cur+(e.clientX>r.left+r.width/2?1:-1))});
 addEventListener('resize',fit);
 var h=parseInt((location.hash||'').slice(1),10);fit();go(isNaN(h)?0:h-1);
+window.addEventListener('message',function(e){
+ if(!e.data||typeof e.data.type!=='string')return;
+ if(e.data.type==='mislata-next')go((cur+1)%N);
+ else if(e.data.type==='mislata-prev')go((cur-1+N)%N);
+ else if(e.data.type==='mislata-reset')go(0);
+});
 })();
 </script></body></html>
