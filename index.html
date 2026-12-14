@@ -522,6 +522,12 @@
       overflow: hidden;
     }
 
+    .qr-slot:has(img) {
+      border-style: solid;
+      border-color: var(--outline-variant);
+      padding: 6px;
+    }
+
     .qr-slot img {
       width: 100%;
       height: 100%;
@@ -1966,11 +1972,10 @@
               <div class="centre-eyebrow">Carlet · David Martínez Peña</div>
               <h3 class="centre-name">IES Eduardo Primo Marqués</h3>
             </div>
-            <div class="qr-slot" aria-label="Espai per al codi QR de l'IES Eduardo Primo Marqués">
-              <i data-lucide="qr-code" style="width:40px;height:40px;opacity:0.45;"></i>
-              <span style="font-family:var(--font-label);font-size:0.72rem;opacity:0.7;">QR pendent</span>
-            </div>
-            <p class="qr-hint">Enllaç pendent del centre</p>
+            <a class="qr-slot" href="carlet.html" target="_blank" rel="noopener" aria-label="Obrir els 3 projectes de l'IES Eduardo Primo Marqués">
+              <img src="qr/carlet.svg" alt="Codi QR dels projectes de l'IES Eduardo Primo Marqués">
+            </a>
+            <p class="qr-hint">IA-RX i ConstruTech IA (3 enllaços)</p>
           </article>
 
           <article class="centre-card centre-card--mint reveal-item">
@@ -1990,11 +1995,10 @@
               <div class="centre-eyebrow">Mislata · Luis García Bonifaz</div>
               <h3 class="centre-name">CIPFP Mislata</h3>
             </div>
-            <div class="qr-slot" aria-label="Espai per al codi QR del CIPFP Mislata">
-              <i data-lucide="qr-code" style="width:40px;height:40px;opacity:0.45;"></i>
-              <span style="font-family:var(--font-label);font-size:0.72rem;opacity:0.7;">QR pendent</span>
-            </div>
-            <p class="qr-hint">Enllaç pendent del centre</p>
+            <a class="qr-slot" href="materials%20participants/Presentacion.html" target="_blank" rel="noopener" aria-label="Obrir la presentació de projectes del CIPFP Mislata">
+              <img src="qr/mislata.svg" alt="Codi QR de la presentació del CIPFP Mislata">
+            </a>
+            <p class="qr-hint">Presentació de projectes intermodulars</p>
           </article>
         </div>
 
