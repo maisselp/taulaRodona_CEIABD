@@ -736,16 +736,72 @@
       color: var(--primary);
     }
 
-    /* Slide 5: Vídeo-Carrusel */
+    /* Slide 2 trigger button & Vídeo-Carrusel Modal */
+    .carousel-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--cefire-sky);
+      background: var(--cefire-pale-sky);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .carousel-trigger-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .carousel-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      background: rgba(11, 22, 40, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel-modal.is-open {
+      display: flex;
+    }
+
+    .carousel-modal-dialog {
+      width: min(920px, 95vw);
+      background: var(--background);
+      border: var(--rule-strong);
+      border-top: 5px solid var(--cefire-sky);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: 0 24px 64px rgba(11, 22, 40, 0.35);
+    }
+
+    .carousel-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
     .video-carousel-wrap {
-      max-width: 900px;
-      margin: 0 auto;
+      width: 100%;
     }
 
     .video-carousel-stage {
       position: relative;
       width: 100%;
-      height: clamp(290px, 47vh, 430px);
+      height: clamp(320px, 60vh, 540px);
       border-radius: var(--rounded-lg);
       overflow: hidden;
       background: radial-gradient(circle at center, #152b4d 0%, #0b1628 100%);
@@ -962,34 +1018,34 @@
     }
 
     /* Slide 5: compact spacing + 3 speaker turn boxes */
-    section[data-slide="5"] .slide-title-caps {
+    section[data-slide="4"] .slide-title-caps {
       margin-bottom: var(--space-md);
     }
 
-    section[data-slide="5"] .split-2 {
+    section[data-slide="4"] .split-2 {
       gap: var(--space-lg);
       margin-bottom: var(--space-md);
     }
 
-    section[data-slide="5"] .pole-card {
+    section[data-slide="4"] .pole-card {
       padding: var(--space-lg);
     }
 
-    section[data-slide="5"] .pole-title {
+    section[data-slide="4"] .pole-title {
       font-size: clamp(1.15rem, 1.65vw, 1.45rem);
       margin-bottom: var(--space-sm);
     }
 
-    section[data-slide="5"] .pole-list {
+    section[data-slide="4"] .pole-list {
       gap: 0.35rem;
     }
 
-    section[data-slide="5"] .pole-list li {
+    section[data-slide="4"] .pole-list li {
       font-size: clamp(0.95rem, 1.1vw, 1.1rem);
       line-height: 1.38;
     }
 
-    section[data-slide="5"] .pulse-meter {
+    section[data-slide="4"] .pulse-meter {
       padding: 0.75rem var(--space-lg);
       margin-bottom: var(--space-md);
     }
@@ -1151,48 +1207,48 @@
     }
 
     /* Slide 7: combined QR + Closing + Q&A */
-    section[data-slide="7"] .slide-title-caps {
+    section[data-slide="6"] .slide-title-caps {
       margin-bottom: var(--space-md);
     }
 
-    section[data-slide="7"] .grid-3 {
+    section[data-slide="6"] .grid-3 {
       margin-bottom: var(--space-md);
     }
 
-    section[data-slide="7"] .centre-card {
+    section[data-slide="6"] .centre-card {
       padding: var(--space-md) var(--space-lg);
       gap: var(--space-sm);
     }
 
-    section[data-slide="7"] .centre-name {
+    section[data-slide="6"] .centre-name {
       margin-bottom: 0;
       font-size: clamp(1.05rem, 1.35vw, 1.3rem);
     }
 
-    section[data-slide="7"] .qr-slot {
+    section[data-slide="6"] .qr-slot {
       width: 132px;
       height: 132px;
     }
 
-    section[data-slide="7"] .closing-grid {
+    section[data-slide="6"] .closing-grid {
       gap: var(--space-lg);
       margin-bottom: var(--space-md);
     }
 
-    section[data-slide="7"] .closing-card {
+    section[data-slide="6"] .closing-card {
       padding: var(--space-md) var(--space-lg);
     }
 
-    section[data-slide="7"] .closing-card .prompt-heading {
+    section[data-slide="6"] .closing-card .prompt-heading {
       font-size: clamp(1.05rem, 1.3vw, 1.25rem);
     }
 
-    section[data-slide="7"] .closing-card .prompt-text {
+    section[data-slide="6"] .closing-card .prompt-text {
       font-size: clamp(0.92rem, 1.05vw, 1.05rem);
       line-height: 1.38;
     }
 
-    section[data-slide="7"] .closing-footer {
+    section[data-slide="6"] .closing-footer {
       padding-top: var(--space-md);
     }
 
@@ -1550,9 +1606,15 @@
               <h3 class="centre-name">Luis García Bonifaz</h3>
               <p class="speaker-role">Coordinador i tutor (4 promocions); docent de <em>Sistemes de Big Data</em>.</p>
             </div>
-            <div class="centre-footer-tag">
-              <i data-lucide="database" style="width:16px;height:16px;color:var(--cefire-sky);"></i>
-              <span>CIPFP Mislata</span>
+            <div class="centre-footer-tag" style="justify-content:space-between;width:100%;">
+              <span style="display:inline-flex;align-items:center;gap:var(--space-sm);">
+                <i data-lucide="database" style="width:16px;height:16px;color:var(--cefire-sky);"></i>
+                <span>CIPFP Mislata</span>
+              </span>
+              <button type="button" class="carousel-trigger-btn" onclick="openCarouselModal()" aria-label="Obrir vídeo-carrusel de projectes de Luis García Bonifaz">
+                <i data-lucide="play-circle" style="width:15px;height:15px;"></i>
+                <span>Projectes</span>
+              </button>
             </div>
           </article>
         </div>
@@ -1705,85 +1767,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 5: PAUSA VISUAL — VÍDEO-CARRUSEL D'EXPERIÈNCIES -->
-    <section class="slide" data-slide="4" aria-label="Pausa visual: Projectes en acció">
-      <div class="slide-inner">
-        <div class="kicker-row">
-          <span class="block-kicker">Pausa Visual · Projectes en Acció</span>
-        </div>
-        <h2 class="slide-title-caps" style="margin-bottom:var(--space-md);">De l'Aula al Món Real</h2>
-
-        <div class="video-carousel-wrap reveal-item">
-          <div class="video-carousel-stage" id="video-carousel-stage">
-            <div class="carousel-slide is-active" data-caption="Demo IARX · Projectes aplicats d'IA">
-              <img src="fotos/DemoIARX.jpg" alt="Demo IARX">
-            </div>
-            <div class="carousel-slide" data-caption="Presentació Dualiza · Innovació en FP">
-              <img src="fotos/PresentacioDualiza.jpg" alt="Presentació Dualiza">
-            </div>
-            <div class="carousel-slide" data-caption="Centre Dualiza · Connexió amb el teixit productiu">
-              <img src="fotos/CentreDualiza.jpg" alt="Centre Dualiza">
-            </div>
-            <div class="carousel-slide" data-caption="Presentació en EFA TorreAledua">
-              <img src="fotos/Presentaci%C3%B3%20en%20EFA%20TorreAledua.jpg" alt="Presentació en EFA TorreAledua">
-            </div>
-            <div class="carousel-slide" data-caption="Desplegant en ConstruTech">
-              <img src="fotos/Desplegant%20en%20ConstruTech.jpg" alt="Desplegant en ConstruTech">
-            </div>
-            <div class="carousel-slide" data-caption="Graduació · Promoció del Curs d'Especialització">
-              <img src="fotos/Graduaci%C3%B3.jpg" alt="Graduació">
-            </div>
-
-            <div class="carousel-overlay">
-              <span class="carousel-caption" id="carousel-caption">Demo IARX · Projectes aplicats d'IA</span>
-              <span class="carousel-counter" id="carousel-counter">1 / 6</span>
-            </div>
-            <div class="carousel-progress-track" aria-hidden="true">
-              <div class="carousel-progress-bar" id="carousel-progress-bar"></div>
-            </div>
-          </div>
-
-          <div class="carousel-controls">
-            <div style="display:flex;align-items:center;gap:0.5rem;">
-              <button type="button" class="interactive-btn is-active" id="carousel-play-btn" onclick="toggleCarouselPlay()" style="min-height:38px;padding:0.4rem 0.85rem;">
-                <i data-lucide="pause" style="width:15px;height:15px;"></i>
-                <span id="carousel-play-text">Pausa</span>
-              </button>
-              <button type="button" class="hud-btn" onclick="stepCarousel(-1)" aria-label="Foto anterior">
-                <i data-lucide="chevron-left" style="width:15px;height:15px;"></i>
-              </button>
-              <button type="button" class="hud-btn" onclick="stepCarousel(1)" aria-label="Foto següent">
-                <i data-lucide="chevron-right" style="width:15px;height:15px;"></i>
-              </button>
-            </div>
-
-            <div class="carousel-dots" id="carousel-dots" aria-label="Selector d'imatges del carrusel">
-              <button type="button" class="carousel-dot is-active" onclick="showCarouselSlide(0, true)" aria-label="Imatge 1"></button>
-              <button type="button" class="carousel-dot" onclick="showCarouselSlide(1, true)" aria-label="Imatge 2"></button>
-              <button type="button" class="carousel-dot" onclick="showCarouselSlide(2, true)" aria-label="Imatge 3"></button>
-              <button type="button" class="carousel-dot" onclick="showCarouselSlide(3, true)" aria-label="Imatge 4"></button>
-              <button type="button" class="carousel-dot" onclick="showCarouselSlide(4, true)" aria-label="Imatge 5"></button>
-              <button type="button" class="carousel-dot" onclick="showCarouselSlide(5, true)" aria-label="Imatge 6"></button>
-            </div>
-
-            <span class="moderation-label">Vídeo-carrusel · 4,5 s / foto</span>
-          </div>
-        </div>
-
-        <footer class="slide-logos-footer">
-          <div class="institutional-strip">
-            <img src="logos/generalitat-oficial.svg" alt="Generalitat Valenciana" style="height:28px;width:auto;object-fit:contain;">
-            <img src="logos/CEFIRE%20IA%20color.png" alt="CEFIRE d'Intel·ligència Artificial i Pensament Computacional" style="height:26px;width:auto;object-fit:contain;">
-            <img src="logos/header-logo-ajuntamentLaNucia.png" alt="Ajuntament de La Nucía" style="height:24px;width:auto;object-fit:contain;">
-            <img src="logos/Logo_Seu-Universitaria_La-Nucia_UA.png" alt="Seu Universitària de La Nucia — Universitat d'Alacant" style="height:30px;width:auto;object-fit:contain;">
-          </div>
-          <span class="cc-label">CC BY-NC-SA 4.0</span>
-        </footer>
-      </div>
-    </section>
-
-    <!-- SLIDE 6: BLOC 3 — DEBAT FLASH -->
-    <section class="slide" data-slide="5" aria-label="Bloc 3: Debat Flash">
+    <!-- SLIDE 5: BLOC 3 — DEBAT FLASH -->
+    <section class="slide" data-slide="4" aria-label="Bloc 3: Debat Flash">
       <div class="slide-inner">
         <div class="kicker-row">
           <span class="block-kicker">Bloc 3 · Debat Flash</span>
@@ -1877,8 +1862,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: BLOC 4 — LA RONDA DEL CONSELL D'OR -->
-    <section class="slide" data-slide="6" aria-label="Bloc 4: La Ronda del Consell d'Or">
+    <!-- SLIDE 6: BLOC 4 — LA RONDA DEL CONSELL D'OR -->
+    <section class="slide" data-slide="5" aria-label="Bloc 4: La Ronda del Consell d'Or">
       <div class="slide-inner">
         <div class="kicker-row">
           <span class="block-kicker">Bloc 4 · Ronda Ràpida</span>
@@ -1941,8 +1926,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 8: TANCAMENT, CODIS QR I TORN OBERT -->
-    <section class="slide" data-slide="7" aria-label="Tancament, codis QR i torn obert de preguntes">
+    <!-- SLIDE 7: TANCAMENT, CODIS QR I TORN OBERT -->
+    <section class="slide" data-slide="6" aria-label="Tancament, codis QR i torn obert de preguntes">
       <div class="slide-inner">
         <div class="kicker-row">
           <span class="block-kicker">Tancament · Recursos i Torn Obert</span>
@@ -2065,16 +2050,13 @@
         <span>04</span><span class="nav-dot-text">Bloc 2</span>
       </button>
       <button type="button" class="nav-dot" data-target="4" onclick="goToSlide(4)">
-        <span>05</span><span class="nav-dot-text">En Acció</span>
+        <span>05</span><span class="nav-dot-text">Debat Flash</span>
       </button>
       <button type="button" class="nav-dot" data-target="5" onclick="goToSlide(5)">
-        <span>06</span><span class="nav-dot-text">Debat Flash</span>
+        <span>06</span><span class="nav-dot-text">Consell d'Or</span>
       </button>
       <button type="button" class="nav-dot" data-target="6" onclick="goToSlide(6)">
-        <span>07</span><span class="nav-dot-text">Consell d'Or</span>
-      </button>
-      <button type="button" class="nav-dot" data-target="7" onclick="goToSlide(7)">
-        <span>08</span><span class="nav-dot-text">Tancament i QR</span>
+        <span>07</span><span class="nav-dot-text">Tancament i QR</span>
       </button>
     </div>
 
@@ -2082,16 +2064,89 @@
       <button type="button" class="nav-arrow" id="btn-prev" onclick="stepSlide(-1)" aria-label="Diapositiva anterior">
         <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
       </button>
-      <span class="slide-counter" id="slide-counter">01 / 08</span>
+      <span class="slide-counter" id="slide-counter">01 / 07</span>
       <button type="button" class="nav-arrow" id="btn-next" onclick="stepSlide(1)" aria-label="Diapositiva següent">
         <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
       </button>
     </div>
   </nav>
 
+  <!-- Modal Vídeo-Carrusel de Projectes (CIPFP Mislata) -->
+  <div class="carousel-modal" id="carousel-modal" role="dialog" aria-modal="true" aria-label="Projectes en acció — CIPFP Mislata" onclick="if (event.target === this) closeCarouselModal()">
+    <div class="carousel-modal-dialog">
+      <div class="carousel-modal-header">
+        <div>
+          <div class="centre-eyebrow" style="margin-bottom:0.15rem;">Luis García Bonifaz · CIPFP Mislata</div>
+          <h3 class="prompt-heading" style="margin:0;">Projectes en Acció</h3>
+        </div>
+        <button type="button" class="hud-btn" onclick="closeCarouselModal()" aria-label="Tancar vídeo-carrusel">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+          <span>Tanca</span>
+        </button>
+      </div>
+
+      <div class="video-carousel-wrap">
+        <div class="video-carousel-stage" id="video-carousel-stage">
+          <div class="carousel-slide is-active" data-caption="Demo IARX · Projectes aplicats d'IA">
+            <img src="fotos/DemoIARX.jpg" alt="Demo IARX">
+          </div>
+          <div class="carousel-slide" data-caption="Presentació Dualiza · Innovació en FP">
+            <img src="fotos/PresentacioDualiza.jpg" alt="Presentació Dualiza">
+          </div>
+          <div class="carousel-slide" data-caption="Centre Dualiza · Connexió amb el teixit productiu">
+            <img src="fotos/CentreDualiza.jpg" alt="Centre Dualiza">
+          </div>
+          <div class="carousel-slide" data-caption="Presentació en EFA TorreAledua">
+            <img src="fotos/Presentaci%C3%B3%20en%20EFA%20TorreAledua.jpg" alt="Presentació en EFA TorreAledua">
+          </div>
+          <div class="carousel-slide" data-caption="Desplegant en ConstruTech">
+            <img src="fotos/Desplegant%20en%20ConstruTech.jpg" alt="Desplegant en ConstruTech">
+          </div>
+          <div class="carousel-slide" data-caption="Graduació · Promoció del Curs d'Especialització">
+            <img src="fotos/Graduaci%C3%B3.jpg" alt="Graduació">
+          </div>
+
+          <div class="carousel-overlay">
+            <span class="carousel-caption" id="carousel-caption">Demo IARX · Projectes aplicats d'IA</span>
+            <span class="carousel-counter" id="carousel-counter">1 / 6</span>
+          </div>
+          <div class="carousel-progress-track" aria-hidden="true">
+            <div class="carousel-progress-bar" id="carousel-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <button type="button" class="interactive-btn is-active" id="carousel-play-btn" onclick="toggleCarouselPlay()" style="min-height:38px;padding:0.4rem 0.85rem;">
+              <i data-lucide="pause" style="width:15px;height:15px;"></i>
+              <span id="carousel-play-text">Pausa</span>
+            </button>
+            <button type="button" class="hud-btn" onclick="stepCarousel(-1)" aria-label="Foto anterior">
+              <i data-lucide="chevron-left" style="width:15px;height:15px;"></i>
+            </button>
+            <button type="button" class="hud-btn" onclick="stepCarousel(1)" aria-label="Foto següent">
+              <i data-lucide="chevron-right" style="width:15px;height:15px;"></i>
+            </button>
+          </div>
+
+          <div class="carousel-dots" id="carousel-dots" aria-label="Selector d'imatges del carrusel">
+            <button type="button" class="carousel-dot is-active" onclick="showCarouselSlide(0, true)" aria-label="Imatge 1"></button>
+            <button type="button" class="carousel-dot" onclick="showCarouselSlide(1, true)" aria-label="Imatge 2"></button>
+            <button type="button" class="carousel-dot" onclick="showCarouselSlide(2, true)" aria-label="Imatge 3"></button>
+            <button type="button" class="carousel-dot" onclick="showCarouselSlide(3, true)" aria-label="Imatge 4"></button>
+            <button type="button" class="carousel-dot" onclick="showCarouselSlide(4, true)" aria-label="Imatge 5"></button>
+            <button type="button" class="carousel-dot" onclick="showCarouselSlide(5, true)" aria-label="Imatge 6"></button>
+          </div>
+
+          <span class="moderation-label">Vídeo-carrusel · 4,5 s / foto</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <api-shim></api-shim>
   <script>
-    const TOTAL_SLIDES = 8;
+    const TOTAL_SLIDES = 7;
     let currentSlide = 0;
 
     // Global 40-minute timer (2400 seconds)
@@ -2318,12 +2373,34 @@
       }
     }
 
-    // Vídeo-carrusel controller (Slide 5, data-slide="4")
-    const CAROUSEL_SLIDE_IDX = 4;
+    // Vídeo-carrusel modal controller (CIPFP Mislata, Slide 2)
     const CAROUSEL_INTERVAL_MS = 4500;
     let carouselIndex = 0;
     let carouselPlaying = true;
     let carouselTimer = null;
+
+    function isCarouselModalOpen() {
+      const modal = document.getElementById('carousel-modal');
+      return Boolean(modal && modal.classList.contains('is-open'));
+    }
+
+    function openCarouselModal() {
+      const modal = document.getElementById('carousel-modal');
+      if (!modal) return;
+      modal.classList.add('is-open');
+      carouselPlaying = true;
+      const btnText = document.getElementById('carousel-play-text');
+      const btn = document.getElementById('carousel-play-btn');
+      if (btnText) btnText.textContent = 'Pausa';
+      if (btn) btn.classList.add('is-active');
+      showCarouselSlide(0, true);
+    }
+
+    function closeCarouselModal() {
+      const modal = document.getElementById('carousel-modal');
+      if (modal) modal.classList.remove('is-open');
+      stopCarouselAuto();
+    }
 
     function restartCarouselProgress() {
       const bar = document.getElementById('carousel-progress-bar');
@@ -2395,10 +2472,8 @@
       const viewport = document.getElementById('slides-viewport');
       scrollViewportTo(viewport, clamped * (viewport ? viewport.clientWidth : 0), true);
       updateSlideNavUI();
-      if (clamped === CAROUSEL_SLIDE_IDX && carouselPlaying) {
-        startCarouselAuto();
-      } else {
-        stopCarouselAuto();
+      if (isCarouselModalOpen()) {
+        closeCarouselModal();
       }
       persistModerationState();
     }
@@ -2488,6 +2563,27 @@
       window.addEventListener('keydown', function (e) {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
         const isButton = e.target && e.target.tagName === 'BUTTON';
+
+        if (isCarouselModalOpen()) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeCarouselModal();
+            return;
+          }
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            e.stopPropagation();
+            stepCarousel(1);
+            return;
+          }
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            e.stopPropagation();
+            stepCarousel(-1);
+            return;
+          }
+        }
 
         if (
           e.key === 'ArrowRight' ||
