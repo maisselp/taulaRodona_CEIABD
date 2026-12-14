@@ -786,6 +786,26 @@
       box-shadow: 0 24px 64px rgba(11, 22, 40, 0.35);
     }
 
+    .mislata-modal-dialog {
+      width: min(1060px, 95vw);
+    }
+
+    .mislata-iframe-wrap {
+      width: 100%;
+      height: clamp(360px, 68vh, 640px);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .mislata-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     .carousel-modal-header {
       display: flex;
       align-items: center;
@@ -1612,9 +1632,15 @@
               <h3 class="centre-name">Luis García Bonifaz</h3>
               <p class="speaker-role">Coordinador i tutor (4 promocions); docent de <em>Sistemes de Big Data</em>.</p>
             </div>
-            <div class="centre-footer-tag">
-              <i data-lucide="database" style="width:16px;height:16px;color:var(--cefire-sky);"></i>
-              <span>CIPFP Mislata</span>
+            <div class="centre-footer-tag" style="justify-content:space-between;width:100%;">
+              <span style="display:inline-flex;align-items:center;gap:var(--space-sm);">
+                <i data-lucide="database" style="width:16px;height:16px;color:var(--cefire-sky);"></i>
+                <span>CIPFP Mislata</span>
+              </span>
+              <button type="button" class="carousel-trigger-btn" onclick="openMislataModal()" aria-label="Obrir presentació de projectes de Luis García Bonifaz">
+                <i data-lucide="presentation" style="width:15px;height:15px;"></i>
+                <span>Projectes</span>
+              </button>
             </div>
           </article>
         </div>
@@ -2144,6 +2170,31 @@
     </div>
   </div>
 
+  <!-- Modal Presentació de Projectes (Luis García Bonifaz · CIPFP Mislata) -->
+  <div class="carousel-modal" id="mislata-modal" role="dialog" aria-modal="true" aria-label="Projectes intermodulars — CIPFP Mislata" onclick="if (event.target === this) closeMislataModal()">
+    <div class="carousel-modal-dialog mislata-modal-dialog">
+      <div class="carousel-modal-header">
+        <div>
+          <div class="centre-eyebrow" style="margin-bottom:0.15rem;">Luis García Bonifaz · CIPFP Mislata</div>
+          <h3 class="prompt-heading" style="margin:0;">Projectes Intermodulars en IA i Big Data</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <a class="hud-btn" href="materials%20participants/Presentacion.html" target="_blank" rel="noopener" style="text-decoration:none;">
+            <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+            <span>Pestanya nova</span>
+          </a>
+          <button type="button" class="hud-btn" onclick="closeMislataModal()" aria-label="Tancar presentació de Mislata">
+            <i data-lucide="x" style="width:16px;height:16px;"></i>
+            <span>Tanca</span>
+          </button>
+        </div>
+      </div>
+      <div class="mislata-iframe-wrap">
+        <iframe id="mislata-iframe" data-src="materials%20participants/Presentacion.html" title="Presentació de projectes del CIPFP Mislata"></iframe>
+      </div>
+    </div>
+  </div>
+
   <api-shim></api-shim>
   <script>
     const TOTAL_SLIDES = 7;
@@ -2402,6 +2453,25 @@
       stopCarouselAuto();
     }
 
+    function isMislataModalOpen() {
+      const modal = document.getElementById('mislata-modal');
+      return Boolean(modal && modal.classList.contains('is-open'));
+    }
+
+    function openMislataModal() {
+      const modal = document.getElementById('mislata-modal');
+      const iframe = document.getElementById('mislata-iframe');
+      if (iframe && !iframe.getAttribute('src') && iframe.dataset.src) {
+        iframe.setAttribute('src', iframe.dataset.src);
+      }
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeMislataModal() {
+      const modal = document.getElementById('mislata-modal');
+      if (modal) modal.classList.remove('is-open');
+    }
+
     function restartCarouselProgress() {
       const bar = document.getElementById('carousel-progress-bar');
       if (!bar) return;
@@ -2474,6 +2544,9 @@
       updateSlideNavUI();
       if (isCarouselModalOpen()) {
         closeCarouselModal();
+      }
+      if (isMislataModalOpen()) {
+        closeMislataModal();
       }
       persistModerationState();
     }
@@ -2563,6 +2636,15 @@
       window.addEventListener('keydown', function (e) {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
         const isButton = e.target && e.target.tagName === 'BUTTON';
+
+        if (isMislataModalOpen()) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMislataModal();
+          }
+          return;
+        }
 
         if (isCarouselModalOpen()) {
           if (e.key === 'Escape') {
