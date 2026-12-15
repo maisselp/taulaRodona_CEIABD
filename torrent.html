@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projectes · IES Serra Perenxisa (Torrent)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0b2d5b;
+      --secondary: #1e6fb8;
+      --tertiary: #22b8a0;
+      --surface: #f4f7fb;
+      --outline: #c8d6e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: #eef3f9;
+      color: #1f334d;
+      padding: 1.5rem 1rem;
+    }
+    .card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--outline);
+      border-top: 6px solid var(--tertiary);
+      border-radius: 0.5rem;
+      padding: 1.75rem;
+      box-shadow: 0 12px 32px rgba(11, 45, 91, 0.08);
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 0.35rem 0;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 0 0 1.4rem 0;
+      font-size: 0.96rem;
+      color: #51657e;
+    }
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-left: 5px solid var(--secondary);
+      border-radius: 0.45rem;
+      text-decoration: none;
+      color: var(--primary);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .link-item:hover {
+      background: #e3eefb;
+      border-color: var(--primary);
+    }
+    .link-item--mint {
+      border-left-color: var(--tertiary);
+    }
+    .link-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+    .link-desc {
+      font-size: 0.88rem;
+      color: #51657e;
+    }
+    .link-arrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .footer {
+      margin-top: 1.4rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--outline);
+      font-size: 0.82rem;
+      color: #51657e;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">Torrent · José Miguel Blázquez</div>
+    <h1>IES Serra Perenxisa</h1>
+    <p class="subtitle">Projectes integradors i recursos del Curs d'Especialització en Intel·ligència Artificial i Big Data.</p>
+
+    <div class="links-list">
+      <a class="link-item link-item--mint" href="materials%20participants/torrent/demanda-electrica.pdf" target="_blank" rel="noopener">
+        <div>
+          <div class="link-title">Predicció de demanda elèctrica (PDF)</div>
+          <div class="link-desc">De les dades al quadre de comandament · Metodologia Scrum</div>
+        </div>
+        <span class="link-arrow">Obrir →</span>
+      </a>
+
+      <a class="link-item" href="materials%20participants/torrent/projecte-intercicles.pdf" target="_blank" rel="noopener">
+        <div>
+          <div class="link-title">Dos famílies professionals, un sol projecte (PDF)</div>
+          <div class="link-desc">Projecte intercicles: Administració i Finances + IA i Big Data</div>
+        </div>
+        <span class="link-arrow">Obrir →</span>
+      </a>
+
+      <a class="link-item" href="materials%20participants/torrent/fabricacio-mecanica.jpg" target="_blank" rel="noopener">
+        <div>
+          <div class="link-title">Millora de processos en fabricació mecànica (Imatge)</div>
+          <div class="link-desc">Automatització, visió artificial i Big Data en transformació de tub</div>
+        </div>
+        <span class="link-arrow">Obrir →</span>
+      </a>
+
+      <a class="link-item link-item--mint" href="https://portal.edu.gva.es/iesserraperenxisa/es/inicio-2-va-es/" target="_blank" rel="noopener">
+        <div>
+          <div class="link-title">Portal web oficial · IES Serra Perenxisa</div>
+          <div class="link-desc">portal.edu.gva.es/iesserraperenxisa/es/inicio-2-va-es/</div>
+        </div>
+        <span class="link-arrow">Obrir →</span>
+      </a>
+    </div>
+
+    <footer class="footer">
+      Taula rodona «Els projectes integradors» · CEFIRE d'IA i Pensament Computacional
+    </footer>
+  </main>
+</body>
+</html>
